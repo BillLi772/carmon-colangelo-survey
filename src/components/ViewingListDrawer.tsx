@@ -83,7 +83,7 @@ export function ViewingListDrawer({ open, onClose, items, onRemove, onClear, onO
                   <button
                     type="button"
                     onClick={() => onOpenArtwork(a)}
-                    className="h-20 w-16 shrink-0 overflow-hidden bg-[#f0eee8]"
+                    className="h-20 w-16 shrink-0 overflow-hidden bg-[#ffffff]"
                   >
                     <img
                       src={`/images/${a.image}`}

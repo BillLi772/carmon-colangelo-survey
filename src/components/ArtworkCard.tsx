@@ -17,7 +17,7 @@ export function ArtworkCard({ artwork, saved, onToggleSaved, onOpen }: Props) {
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') onOpen()
         }}
-        className="relative cursor-pointer overflow-hidden bg-[#f0eee8]"
+        className="relative cursor-pointer overflow-hidden bg-[#ffffff]"
       >
         <img
           src={`/images/${artwork.image}`}
