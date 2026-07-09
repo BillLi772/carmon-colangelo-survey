@@ -49,7 +49,7 @@ export default function App() {
                 No works match your filters. Try clearing a filter.
               </p>
             ) : (
-              <div className="columns-2 gap-4 sm:columns-3 sm:gap-5 xl:columns-4">
+              <div className="columns-2 gap-5 sm:columns-3">
                 {filtered.map((artwork) => (
                   <ArtworkCard
                     key={artwork.id}
