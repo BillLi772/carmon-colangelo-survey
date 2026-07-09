@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: #faf9f6;
+  color: #1a1816;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #1a1816;
+  color: #faf9f6;
+}
