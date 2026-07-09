@@ -8,7 +8,7 @@ interface Props {
 
 export function Header({ savedCount, onOpenViewingList, onOpenFilters }: Props) {
   return (
-    <header className="sticky top-0 z-30 bg-[#faf9f6]/95 backdrop-blur">
+    <header className="sticky top-0 z-30 bg-[#ffffff]/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
         <div className="min-w-0">
           <p className="truncate text-[10px] font-medium uppercase tracking-[0.15em] text-[#8a8378] sm:text-[11px] sm:tracking-[0.2em]">

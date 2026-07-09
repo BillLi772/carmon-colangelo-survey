@@ -12,12 +12,12 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background: #faf9f6;
+  background: #ffffff;
   color: #1a1816;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
   background: #1a1816;
-  color: #faf9f6;
+  color: #ffffff;
 }

@@ -38,7 +38,7 @@ export function ArtworkDetail({ artwork, saved, onToggleSaved, onClose, onPrev, 
     .join(' · ')
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[#faf9f6]">
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#ffffff]">
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 px-5 py-4 sm:px-8">
         <div className="min-w-0 pr-6">
           <h2 className="font-serif text-xl italic leading-tight text-[#1a1816] sm:text-2xl">

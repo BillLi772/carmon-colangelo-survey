@@ -2,7 +2,7 @@ import { EXHIBITION } from '../data/artworks'
 
 export function Footer() {
   return (
-    <footer className="bg-[#faf9f6]">
+    <footer className="bg-[#ffffff]">
       <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-5 py-12 text-center sm:px-8">
         <p className="text-[13px] uppercase tracking-[0.2em] text-[#1a1816]">{EXHIBITION.gallery}</p>
         <p className="text-[13px] text-[#8a8378]">{EXHIBITION.address}</p>

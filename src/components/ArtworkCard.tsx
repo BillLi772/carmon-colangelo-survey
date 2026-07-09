@@ -61,8 +61,12 @@ export function ArtworkCard({ artwork, saved, onToggleSaved, onOpen }: Props) {
       <button type="button" onClick={onOpen} className="mt-2 block text-left">
         <p className="font-serif text-[15px] italic leading-snug text-[#1a1816]">
           {artwork.title}
+          <span className="ml-1.5 font-sans text-[12px] not-italic text-[#8a8378]">{artwork.year}</span>
         </p>
-        <p className="mt-0.5 text-[12px] text-[#8a8378]">{artwork.priceLabel}</p>
+        <p className="mt-0.5 text-[12px] leading-snug text-[#8a8378]">
+          {artwork.medium} · {artwork.dimensions}
+        </p>
+        <p className="mt-0.5 text-[12px] font-medium text-[#1a1816]">{artwork.priceLabel}</p>
       </button>
     </div>
   )

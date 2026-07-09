@@ -6,7 +6,7 @@ export function Hero() {
   const paragraphs = EXHIBITION.statement.trim().split('\n\n')
 
   return (
-    <section className="bg-[#faf9f6]">
+    <section className="bg-[#ffffff]">
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-6 sm:px-8 sm:pb-14">
         <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#8a8378]">
           {EXHIBITION.dates}

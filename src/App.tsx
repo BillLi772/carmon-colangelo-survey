@@ -27,7 +27,7 @@ export default function App() {
   const activeArtwork = activeIndex >= 0 ? artworks[activeIndex] : null
 
   return (
-    <div className="min-h-screen bg-[#faf9f6]">
+    <div className="min-h-screen bg-[#ffffff]">
       <Header
         savedCount={viewingList.ids.length}
         onOpenViewingList={() => setViewingListOpen(true)}
@@ -70,7 +70,7 @@ export default function App() {
       {mobileFiltersOpen && (
         <div className="fixed inset-0 z-40 flex justify-end bg-black/40 backdrop-blur-sm lg:hidden">
           <div
-            className="h-full w-full max-w-xs overflow-y-auto bg-[#faf9f6] p-6"
+            className="h-full w-full max-w-xs overflow-y-auto bg-[#ffffff] p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
