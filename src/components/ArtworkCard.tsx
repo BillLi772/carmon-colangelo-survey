@@ -8,8 +8,18 @@ interface Props {
   onOpen: () => void
 }
 
+// These images have been reported as intermittently failing to paint on load;
+// force them to the front of the browser's decode/paint queue.
+const PRIORITY_LOAD_IMAGES = new Set([
+  'new.jpg',
+  'eye-spy-composition-1.jpg',
+  'eye-spy-composition-2.jpg',
+  'see.jpg',
+])
+
 export function ArtworkCard({ artwork, saved, onToggleSaved, onOpen }: Props) {
   const [width, height] = IMAGE_DIMENSIONS[artwork.image] ?? [4, 5]
+  const isPriority = PRIORITY_LOAD_IMAGES.has(artwork.image)
 
   return (
     <div className="group relative">
@@ -28,6 +38,7 @@ export function ArtworkCard({ artwork, saved, onToggleSaved, onOpen }: Props) {
           width={width}
           height={height}
           decoding="async"
+          fetchPriority={isPriority ? 'high' : undefined}
           className="block w-full transition duration-500 ease-out group-hover:scale-[1.02]"
         />
 
