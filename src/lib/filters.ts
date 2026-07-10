@@ -54,7 +54,7 @@ export function applyFilters(items: Artwork[], filters: Filters): Artwork[] {
       return false
     if (filters.sizes.length && !filters.sizes.includes(a.sizeCategory))
       return false
-    if (filters.hideNFS && !a.forSale) return false
+    if (filters.hideNFS && !a.available) return false
     if (a.forSale && a.price !== null) {
       if (a.price < filters.minPrice || a.price > filters.maxPrice) return false
     } else if (filters.minPrice > PRICE_MIN) {

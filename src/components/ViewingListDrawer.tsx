@@ -22,7 +22,7 @@ export function ViewingListDrawer({ open, onClose, items, onRemove, onClear, onO
   }, [open, onClose])
 
   const subtotal = items.reduce((sum, a) => sum + (a.price ?? 0), 0)
-  const hasNFS = items.some((a) => !a.forSale)
+  const hasUnavailable = items.some((a) => !a.available)
 
   const mailBody = [
     `Hello,`,
@@ -31,7 +31,7 @@ export function ViewingListDrawer({ open, onClose, items, onRemove, onClear, onO
     ``,
     ...items.map((a) => `• ${a.title} (${a.year}) — ${a.priceLabel}`),
     ``,
-    items.length && !hasNFS ? `Estimated total: $${subtotal.toLocaleString('en-US')}` : ``,
+    items.length && !hasUnavailable ? `Estimated total: $${subtotal.toLocaleString('en-US')}` : ``,
     ``,
     `Thank you,`,
   ]
@@ -116,7 +116,7 @@ export function ViewingListDrawer({ open, onClose, items, onRemove, onClear, onO
 
         {items.length > 0 && (
           <div className="border-t border-black/10 px-6 py-5">
-            {!hasNFS && (
+            {!hasUnavailable && (
               <div className="mb-4 flex items-center justify-between text-sm">
                 <span className="text-[#6b6459]">Estimated total</span>
                 <span className="font-serif text-lg text-[#1a1816]">

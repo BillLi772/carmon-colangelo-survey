@@ -56,9 +56,9 @@ export function ArtworkCard({ artwork, saved, onToggleSaved, onOpen }: Props) {
           </svg>
         </button>
 
-        {!artwork.forSale && (
+        {!artwork.available && (
           <span className="absolute left-2.5 top-2.5 text-[10px] font-medium uppercase tracking-wider text-white drop-shadow-sm">
-            Not for Sale
+            {artwork.sold ? 'Sold' : 'Not for Sale'}
           </span>
         )}
       </div>

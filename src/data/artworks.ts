@@ -25,6 +25,8 @@ export interface Artwork {
   image: string
   notes?: string
   forSale: boolean
+  sold: boolean
+  available: boolean
 }
 
 const CATEGORY_LABELS: Record<Category, string> = {
@@ -62,11 +64,12 @@ interface RawArtwork {
   maxDimension: number | null
   image: string
   notes?: string
+  sold?: boolean
 }
 
 const raw: RawArtwork[] = [
   { id: 'folded-yellow-thing', title: 'Folded Yellow Thing', year: '2016', medium: 'Monotype, relief on paper (folded)', dimensions: '39.25 x 34.25 in (framed)', dimensionsCm: '99.70 x 87 cm', price: 4500, category: 'print', maxDimension: 39.25, image: 'folded-yellow-thing.jpg' },
-  { id: 'psychic-glacier-melt', title: 'Psychic Glacier Melt', year: '2026', medium: 'Acrylic, archival pigment print on canvas (2 layers)', dimensions: '72 x 48 in', dimensionsCm: '182.88 x 121.92 cm', price: 12000, category: 'painting', maxDimension: 72, image: 'psychic-glacier-melt.jpg' },
+  { id: 'psychic-glacier-melt', title: 'Psychic Glacier Melt', year: '2026', medium: 'Acrylic, archival pigment print on canvas (2 layers)', dimensions: '72 x 48 in', dimensionsCm: '182.88 x 121.92 cm', price: 12000, category: 'painting', maxDimension: 72, image: 'psychic-glacier-melt.jpg', sold: true },
   { id: 'mind-over-matter', title: 'Mind over Matter', year: '2026', medium: 'Acrylic on canvas', dimensions: '60 x 48 in', dimensionsCm: '152.4 x 121.92 cm', price: 10000, category: 'painting', maxDimension: 60, image: 'mind-over-matter.jpg' },
   { id: 'wiggle-room', title: 'Wiggle Room', year: '2026', medium: 'Acrylic on canvas', dimensions: '60 x 48 in', dimensionsCm: '152.4 x 121.92 cm', price: 10000, category: 'painting', maxDimension: 60, image: 'wiggle-room.jpg' },
   { id: 'condit-squared', title: 'Condit Squared', year: '2026', medium: 'Acrylic on canvas', dimensions: '60 x 48 in', dimensionsCm: '152.4 x 121.92 cm', price: 10000, category: 'painting', maxDimension: 60, image: 'condit-squared.jpg' },
@@ -77,11 +80,11 @@ const raw: RawArtwork[] = [
   { id: 'bare-life-big-melt-ii', title: 'Bare Life: Big Melt II', year: '2023', medium: 'Photogravure and lithograph on paper', dimensions: '23.5 x 23.5 in (framed), 20.5 x 20.5 in (paper)', dimensionsCm: '52 x 52 cm', edition: 'Edition of 6 + 1 AP', price: 2500, category: 'print', maxDimension: 23.5, image: 'bare-life-big-melt-ii.jpg' },
   { id: 'bare-life-big-melt-iii', title: 'Bare Life: Big Melt III', year: '2023', medium: 'Photogravure and lithograph on paper', dimensions: '23.5 x 23.5 in (framed), 20.5 x 20.5 in (paper)', dimensionsCm: '52 x 52 cm', edition: 'Edition of 6 + 1 AP', price: 2500, category: 'print', maxDimension: 23.5, image: 'bare-life-big-melt-iii.jpg' },
   { id: 'o-land-o', title: 'O Land O (Portfolio)', year: '2012', medium: 'Letterpress, relief, digital, and color pencil on paper', dimensions: '14 prints, printed recto/verso, 20.5 x 17 in (each)', dimensionsCm: '52 x 43.18 cm', price: 15000, category: 'print', maxDimension: 20.5, image: 'o-land-o.jpg' },
-  { id: 'mondrian-tower', title: 'Mondrian Tower', year: '2008', medium: 'Screen print, wax, wet and dry pigment, and oil paint on paper', dimensions: '42 x 35 in (framed)', dimensionsCm: '106.68 x 88.90 cm', edition: 'Edition of 7 + 1 AP', price: 4000, category: 'print', maxDimension: 42, image: 'mondrian-tower.jpg' },
+  { id: 'mondrian-tower', title: 'Mondrian Tower', year: '2008', medium: 'Screen print, wax, wet and dry pigment, and oil paint on paper', dimensions: '42 x 35 in (framed)', dimensionsCm: '106.68 x 88.90 cm', edition: 'Edition of 7 + 1 AP', price: 4000, category: 'print', maxDimension: 42, image: 'mondrian-tower.jpg', sold: true },
   { id: 'topsy-turvy', title: 'Topsy Turvy', year: '2021', medium: 'Watercolor on paper', dimensions: '41.5 x 29.5 in (framed)', dimensionsCm: '105.41 x 74.93 cm', price: 5000, category: 'work-on-paper', maxDimension: 41.5, image: 'topsy-turvy.jpg' },
-  { id: 'folded-blues', title: 'Folded Blues', year: '2016', medium: 'Monotype, relief on paper (folded)', dimensions: '47.5 x 35 in (framed)', dimensionsCm: '120.65 x 88.9 cm', price: 5500, category: 'print', maxDimension: 47.5, image: 'folded-blues.jpg' },
+  { id: 'folded-blues', title: 'Folded Blues', year: '2016', medium: 'Monotype, relief on paper (folded)', dimensions: '47.5 x 35 in (framed)', dimensionsCm: '120.65 x 88.9 cm', price: 5500, category: 'print', maxDimension: 47.5, image: 'folded-blues.jpg', sold: true },
   { id: 'this-or-that-1', title: 'This or That #1', year: '2021', medium: 'Monoprint on paper', dimensions: '47 x 32 in (framed)', dimensionsCm: '119.38 x 81.28 cm', price: 5000, category: 'print', maxDimension: 47, image: 'this-or-that-1.jpg' },
-  { id: 'remembering-the-bern', title: 'Remembering the Bern', year: '2016', medium: 'Monotype, relief on paper', dimensions: '45 x 33.75 in (framed)', dimensionsCm: '114.3 x 85.73 cm', price: 5500, category: 'print', maxDimension: 45, image: 'remembering-the-bern.jpg' },
+  { id: 'remembering-the-bern', title: 'Remembering the Bern', year: '2016', medium: 'Monotype, relief on paper', dimensions: '45 x 33.75 in (framed)', dimensionsCm: '114.3 x 85.73 cm', price: 5500, category: 'print', maxDimension: 45, image: 'remembering-the-bern.jpg', sold: true },
   { id: 'agnes-and-andrew', title: 'Agnes & Andrew', year: '2014', medium: 'Intaglio, digital, relief printing and chine-collé on paper', dimensions: '28 x 41.5 in (framed)', dimensionsCm: '71.12 x 105.41 cm', edition: 'Edition of 8 + 1 AP', printedAt: 'Flying Horse Editions', price: 3500, category: 'print', maxDimension: 41.5, image: 'agnes-and-andrew.jpg' },
   { id: 'wendy-and-williams', title: 'Wendy & Williams', year: '2014', medium: 'Intaglio, digital, relief printing and chine-collé on paper', dimensions: '27.25 x 41 in (framed)', dimensionsCm: '69.21 x 104.14 cm', edition: 'Edition of 8 + 1 AP', printedAt: 'Flying Horse Editions', price: 3500, category: 'print', maxDimension: 41, image: 'wendy-and-williams.jpg' },
   { id: 'ernesto-and-emily', title: 'Ernesto & Emily', year: '2014', medium: 'Intaglio, digital, relief printing and chine-collé on paper', dimensions: '28.25 x 41.5 in (framed)', dimensionsCm: '71.75 x 105.41 cm', edition: 'Edition of 8 + 1 AP', printedAt: 'Flying Horse Editions', price: 3500, category: 'print', maxDimension: 41.5, image: 'ernesto-and-emily.jpg' },
@@ -99,10 +102,10 @@ const raw: RawArtwork[] = [
   { id: 'blur-rider', title: 'Blur Rider', year: '2021', medium: 'Archival pigment on canvas', dimensions: '48 x 36 in', dimensionsCm: '122 x 91.44 cm', price: 5400, category: 'digital-print', maxDimension: 48, image: 'blur-rider.jpg' },
   { id: 'thin-skin', title: 'Thin Skin', year: '2021', medium: 'Archival pigment on canvas', dimensions: '48 x 36 in', dimensionsCm: '122 x 91.44 cm', price: 5400, category: 'digital-print', maxDimension: 48, image: 'thin-skin.jpg' },
   { id: 'lovelace-algorithum', title: 'Lovelace Algorithum', year: '2018', medium: 'Archival pigment on canvas', dimensions: '61 x 44.5 in (framed)', dimensionsCm: '155 x 113 cm', price: 8500, category: 'digital-print', maxDimension: 61, image: 'lovelace-algorithum.jpg' },
-  { id: 'zenos-paradox', title: "Zeno's Paradox", year: '2018', medium: 'Archival pigment on canvas', dimensions: '61 x 44.5 in (framed)', dimensionsCm: '155 x 113 cm', price: 8500, category: 'digital-print', maxDimension: 61, image: 'zenos-paradox.jpg' },
+  { id: 'zenos-paradox', title: "Zeno's Paradox", year: '2018', medium: 'Archival pigment on canvas', dimensions: '61 x 44.5 in (framed)', dimensionsCm: '155 x 113 cm', price: 8500, category: 'digital-print', maxDimension: 61, image: 'zenos-paradox.jpg', sold: true },
   { id: 'magic-mountain', title: 'Magic Mountain', year: '2018', medium: 'Archival pigment on canvas', dimensions: '61 x 44.5 in (framed)', dimensionsCm: '155 x 113 cm', price: 8500, category: 'digital-print', maxDimension: 61, image: 'magic-mountain.jpg' },
   { id: 'hidden-figures', title: 'Hidden Figures', year: '2018', medium: 'Archival pigment on canvas', dimensions: '61 x 44.5 in (framed)', dimensionsCm: '155 x 113 cm', price: 8500, category: 'digital-print', maxDimension: 61, image: 'hidden-figures.jpg' },
-  { id: 'cartesian-shout-ii', title: 'Cartesian Shout II', year: '2018', medium: 'Archival pigment on canvas', dimensions: '61 x 44.5 in (framed)', dimensionsCm: '155 x 113 cm', price: 8500, category: 'digital-print', maxDimension: 61, image: 'cartesian-shout-ii.jpg' },
+  { id: 'cartesian-shout-ii', title: 'Cartesian Shout II', year: '2018', medium: 'Archival pigment on canvas', dimensions: '61 x 44.5 in (framed)', dimensionsCm: '155 x 113 cm', price: 8500, category: 'digital-print', maxDimension: 61, image: 'cartesian-shout-ii.jpg', sold: true },
   { id: 'keplers-cloud-gate', title: "Kepler's Cloud Gate", year: '2018', medium: 'Archival pigment on canvas', dimensions: '61 x 44.5 in (framed)', dimensionsCm: '155 x 113 cm', price: 8500, category: 'digital-print', maxDimension: 61, image: 'keplers-cloud-gate.jpg' },
   { id: 'dear-view-mirror', title: 'Dear View Mirror', year: '2026', medium: 'Acrylic on canvas', dimensions: '48 x 36 in', dimensionsCm: '122 x 91.44 cm', price: 5400, category: 'painting', maxDimension: 48, image: 'dear-view-mirror.jpg' },
   { id: 'kiss', title: 'KISS', year: '2026', medium: 'Acrylic on canvas', dimensions: '48 x 36 in', dimensionsCm: '122 x 91.44 cm', price: 5400, category: 'painting', maxDimension: 48, image: 'kiss.jpg' },
@@ -116,8 +119,8 @@ const raw: RawArtwork[] = [
   { id: 'sketches-2-books', title: 'Sketches (2 books)', year: '2026', medium: 'Documentation video by Susan Colangelo — 5:28 min, one-channel color', dimensions: '—', dimensionsCm: '—', price: null, category: 'other', maxDimension: null, image: 'sketches-2-books.jpg', notes: 'On view in the Media Room' },
   { id: 'window-garden', title: 'Window Garden', year: '2026', medium: 'Acrylic and mixed media on canvas', dimensions: '48 x 72 in', dimensionsCm: '122 x 183 cm', price: 12000, category: 'painting', maxDimension: 72, image: 'window-garden.jpg', notes: 'On view 24/7 in the Window on Forsyth vitrine' },
   { id: 'odette-and-otto', title: 'Odette & Otto', year: '2014', medium: 'Intaglio, digital, relief printing on chine-collé on paper', dimensions: '27.5 x 41 in (framed)', dimensionsCm: '69.85 x 104.14 cm', edition: 'Edition of 8 + 1 AP', printedAt: 'Flying Horse Editions', price: 3500, category: 'print', maxDimension: 41, image: 'odette-and-otto.jpg' },
-  { id: 'sinfonia-1', title: 'SINFONIA 1 (Fun Studio)', year: '2020', medium: 'Acrylic, mixed media on canvas', dimensions: '22 x 28 in', dimensionsCm: '55.88 x 71.12 cm', price: 1500, category: 'painting', maxDimension: 28, image: 'sinfonia-1.jpg' },
-  { id: 'sinfonia-2', title: 'SINFONIA 2 (Fun Studio)', year: '2019', medium: 'Acrylic, mixed media on canvas', dimensions: '22 x 28 in', dimensionsCm: '55.88 x 71.12 cm', price: 1500, category: 'painting', maxDimension: 28, image: 'sinfonia-2.jpg' },
+  { id: 'sinfonia-1', title: 'SINFONIA 1 (Fun Studio)', year: '2020', medium: 'Acrylic, mixed media on canvas', dimensions: '22 x 28 in', dimensionsCm: '55.88 x 71.12 cm', price: 1500, category: 'painting', maxDimension: 28, image: 'sinfonia-1.jpg', sold: true },
+  { id: 'sinfonia-2', title: 'SINFONIA 2 (Fun Studio)', year: '2019', medium: 'Acrylic, mixed media on canvas', dimensions: '22 x 28 in', dimensionsCm: '55.88 x 71.12 cm', price: 1500, category: 'painting', maxDimension: 28, image: 'sinfonia-2.jpg', sold: true },
   { id: 'mondrian-skies-untitled-vii', title: 'Mondrian Skies Series (Untitled VII)', year: '2008', medium: 'Screen print, wax, dry pigment, oil paint on paper (framed)', dimensions: '22.75 x 28.50 in (paper)', dimensionsCm: '57.78 x 72.39 cm', price: 2500, category: 'print', maxDimension: 28.5, image: 'mondrian-skies-untitled-vii.jpg' },
   { id: 'mondrian-skies-untitled-i', title: 'Mondrian Skies Series (Untitled I)', year: '2008', medium: 'Screen print, wax, dry pigment, oil paint on paper (framed)', dimensions: '22.75 x 28.50 in (paper)', dimensionsCm: '57.78 x 72.39 cm', price: 2500, category: 'print', maxDimension: 28.5, image: 'mondrian-skies-untitled-i.jpg' },
   { id: 'big-melt', title: 'Big Melt', year: '2008', medium: 'Silkscreen and relief print with wax and glass beads on paper', dimensions: '37.50 x 30 in (paper)', dimensionsCm: '95.25 x 76.20 cm', edition: 'Edition 1 of 6', price: 2800, category: 'print', maxDimension: 37.5, image: 'big-melt.jpg' },
@@ -126,10 +129,12 @@ const raw: RawArtwork[] = [
 
 export const artworks: Artwork[] = raw.map((a) => ({
   ...a,
-  priceLabel: a.priceLabel ?? (a.price === null ? 'Not for sale' : money(a.price)),
+  priceLabel: a.sold ? 'Sold' : (a.priceLabel ?? (a.price === null ? 'Not for sale' : money(a.price))),
   categoryLabel: CATEGORY_LABELS[a.category],
   sizeCategory: sizeOf(a.maxDimension),
   forSale: a.price !== null,
+  sold: a.sold ?? false,
+  available: a.price !== null && !a.sold,
 }))
 
 export const EXHIBITION = {
