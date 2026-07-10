@@ -45,7 +45,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             {filtered.length === 0 ? (
               <p className="py-20 text-center text-sm text-[#6b6459]">
                 No works match your filters. Try clearing a filter.
@@ -53,7 +53,7 @@ export default function App() {
             ) : (
               <div className="flex gap-5">
                 {columns.map((column, i) => (
-                  <div key={i} className="flex flex-1 flex-col gap-5">
+                  <div key={i} className="flex min-w-0 flex-1 flex-col gap-5">
                     {column.map((artwork) => (
                       <ArtworkCard
                         key={artwork.id}

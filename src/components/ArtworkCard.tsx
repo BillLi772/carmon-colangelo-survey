@@ -1,4 +1,5 @@
 import type { Artwork } from '../data/artworks'
+import { IMAGE_DIMENSIONS } from '../data/imageDimensions'
 
 interface Props {
   artwork: Artwork
@@ -8,6 +9,8 @@ interface Props {
 }
 
 export function ArtworkCard({ artwork, saved, onToggleSaved, onOpen }: Props) {
+  const [width, height] = IMAGE_DIMENSIONS[artwork.image] ?? [4, 5]
+
   return (
     <div className="group relative">
       <div
@@ -22,7 +25,9 @@ export function ArtworkCard({ artwork, saved, onToggleSaved, onOpen }: Props) {
         <img
           src={`/images/${artwork.image}`}
           alt={artwork.title}
-          loading="lazy"
+          width={width}
+          height={height}
+          decoding="async"
           className="block w-full transition duration-500 ease-out group-hover:scale-[1.02]"
         />
 
