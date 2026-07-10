@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react'
 import { artworks } from './data/artworks'
 import { applyFilters, DEFAULT_FILTERS, type Filters } from './lib/filters'
 import { useViewingList } from './lib/useViewingList'
+import { useColumnCount, distributeIntoColumns } from './lib/useColumnCount'
 import { Header } from './components/Header'
-import { Hero } from './components/Hero'
 import { Footer } from './components/Footer'
 import { FilterBar } from './components/FilterBar'
 import { ArtworkCard } from './components/ArtworkCard'
@@ -26,6 +26,9 @@ export default function App() {
   const activeIndex = activeId ? artworks.findIndex((a) => a.id === activeId) : -1
   const activeArtwork = activeIndex >= 0 ? artworks[activeIndex] : null
 
+  const columnCount = useColumnCount(2, 3)
+  const columns = useMemo(() => distributeIntoColumns(filtered, columnCount), [filtered, columnCount])
+
   return (
     <div className="min-h-screen bg-[#ffffff]">
       <Header
@@ -33,12 +36,11 @@ export default function App() {
         onOpenViewingList={() => setViewingListOpen(true)}
         onOpenFilters={() => setMobileFiltersOpen(true)}
       />
-      <Hero />
 
-      <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+      <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
         <div className="flex gap-10">
           <div className="hidden w-56 shrink-0 lg:block">
-            <div className="sticky top-24">
+            <div className="sticky top-8">
               <FilterBar filters={filters} onChange={setFilters} resultCount={filtered.length} />
             </div>
           </div>
@@ -49,15 +51,19 @@ export default function App() {
                 No works match your filters. Try clearing a filter.
               </p>
             ) : (
-              <div className="columns-2 gap-5 sm:columns-3">
-                {filtered.map((artwork) => (
-                  <ArtworkCard
-                    key={artwork.id}
-                    artwork={artwork}
-                    saved={viewingList.has(artwork.id)}
-                    onToggleSaved={() => viewingList.toggle(artwork.id)}
-                    onOpen={() => setActiveId(artwork.id)}
-                  />
+              <div className="flex gap-5">
+                {columns.map((column, i) => (
+                  <div key={i} className="flex flex-1 flex-col gap-5">
+                    {column.map((artwork) => (
+                      <ArtworkCard
+                        key={artwork.id}
+                        artwork={artwork}
+                        saved={viewingList.has(artwork.id)}
+                        onToggleSaved={() => viewingList.toggle(artwork.id)}
+                        onOpen={() => setActiveId(artwork.id)}
+                      />
+                    ))}
+                  </div>
                 ))}
               </div>
             )}

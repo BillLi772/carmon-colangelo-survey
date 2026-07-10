@@ -9,7 +9,7 @@ interface Props {
 
 export function ArtworkCard({ artwork, saved, onToggleSaved, onOpen }: Props) {
   return (
-    <div className="group relative mb-4 break-inside-avoid sm:mb-5">
+    <div className="group relative">
       <div
         role="button"
         tabIndex={0}

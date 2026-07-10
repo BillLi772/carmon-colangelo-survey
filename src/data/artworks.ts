@@ -144,10 +144,4 @@ export const EXHIBITION = {
   phone: '1.314.696.2377',
   email: 'info@brunodavidgallery.com',
   website: 'brunodavidgallery.com',
-  statement: `Bruno David Gallery is pleased to present Carmon Colangelo: 20-Year Survey, bringing together paintings and print-based works by the St. Louis–based artist. The exhibition traces the evolution of Carmon Colangelo's distinctive visual language from 2005 to the present—one grounded in layering, experimentation, and sustained inquiry into the systems that shape perception and contemporary life.
-
-Over two decades, Colangelo has moved fluidly between printmaking and painting, analog process and conceptual investigation. Drawing and watercolor books remain integral to his studio practice, reinforcing a commitment to the intimacy of the hand. His works draw on cartography, environmental imagery, anatomical diagrams, and abstraction, creating dynamic surfaces where structure and improvisation coexist.
-
-Across this two-decade arc, recurring themes emerge: environmental fragility, the permeability of borders, the collapse and reconstruction of meaning, and the human impulse to map the unknown. More recent works extend this inquiry into technological change—exploring the interplay between human and machine intelligence, between fascination and unease, at a moment of rapid transformation.`,
-  bio: `Carmon Colangelo (b. Toronto, Canada) lives and works in St. Louis, Missouri. He is the Ralph J. Nagel Dean of the Sam Fox School of Design & Visual Arts and the E. Desmond Lee Professor for Collaboration in the Arts at Washington University in St. Louis. Colangelo's work has been featured in 30 solo exhibitions and more than 100 group exhibitions nationally and internationally. His work is held in the collections of the National Museum of American Art, Washington, D.C.; the Whitney Museum of American Art, New York; the Fogg Art Museum, Harvard University; and the Saint Louis Art Museum, among others.`,
 }
